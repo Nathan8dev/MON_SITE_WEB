@@ -1,0 +1,3 @@
+- [x] Change Vanta.js script from fog to net
+- [x] Update VANTA initialization from FOG to NET with modern parameters
+- [ ] Verify the new background effect is applied

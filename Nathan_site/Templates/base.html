@@ -1,0 +1,398 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NathanDev - Développeur Fullstack Python/Django{% endblock title %}</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5CF6', // Violet
+                        secondary: '#EC4899', // Rose
+                        dark: '#1E1E2D', // Presque noir
+                        light: '#F9FAFB' // Presque blanc
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'], // Pour le code
+                    },
+                    animation: {
+                        'text-flicker': 'text-flicker 3s linear infinite alternate',
+                    },
+                    keyframes: {
+                        'text-flicker': {
+                            '0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100%': { opacity: 0.99, filter: 'drop-shadow(0 0 1px #8B5CF6)' },
+                            '20%, 21.999%, 63%, 63.999%, 65%, 69.999%': { opacity: 0.8, filter: 'drop-shadow(0 0 15px #8B5CF6)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  
+    <style>
+    {% block css %}
+        /* Style pour le logo Fullstack */
+        .fullstack-logo {
+            font-size: 1.75rem; 
+            font-weight: 800;
+            color: #8B5CF6; 
+            text-shadow: 0 0 5px #8B5CF6, 0 0 10px #8B5CF6;
+        }
+        
+        /* Navbar personnalisée: transparente et fixe */
+        .navbar-custom {
+            background-color: transparent !important; 
+            padding-top: 15px;
+            padding-bottom: 15px;
+            transition: background-color 0.3s ease-in-out;
+            z-index: 50; 
+        }
+        
+        /* Navbar devient opaque au scroll */
+        .navbar-scrolled {
+            background-color: rgba(30, 30, 45, 0.95) !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Liens de navigation */
+        .navbar-nav .nav-link {
+            color: #F9FAFB !important;
+            font-weight: 500;
+            padding-right: 1rem;
+            font-size: 16px;
+            transition: color 0.2s ease-in-out;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #EC4899 !important;
+        }
+        
+        /* Style spécifique pour le menu ouvert sur mobile */
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                background-color: rgba(30, 30, 45, 0.98);
+                border-radius: 0.5rem;
+                margin-top: 0.5rem;
+                padding: 1rem 0;
+            }
+            .navbar-nav .nav-link {
+                padding: 0.5rem 1.5rem;
+            }
+        }
+
+
+        /* Conteneur Vanta.js pour l'arrière-plan */
+        #vanta-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+            opacity: 0.6; /* Encore plus opaque pour un effet lumineux prononcé */
+        }
+
+        /* Style pour la section home */
+        #home {
+            min-height: 100vh; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #F9FAFB;
+            padding-top: 100px; 
+            padding-bottom: 50px;
+        }
+
+        /* Style pour les autres sections */
+        section {
+            padding: 80px 0;
+            min-height: auto;
+        }
+
+        /* Titres de section stylisés */
+        .section-title {
+            font-size: 2.5rem; 
+            font-weight: 900;
+            background-image: linear-gradient(45deg, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+            line-height: 1.2;
+        }
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 3rem;
+            }
+        }
+    {% endblock css %}
+    </style>
+    
+</head>
+<body class="bg-dark text-light font-sans">
+    <header>
+        <div id="vanta-bg"></div>
+        
+        <nav class="navbar navbar-expand-lg fixed-top navbar-custom" id="main-navbar">
+            <div class="container-fluid px-4 md:mx-5">
+                
+                <a class="navbar-brand fullstack-logo" href="#home">
+                    NathanDev
+                </a>
+                
+                <button class="navbar-toggler border-primary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="text-primary" data-feather="menu"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#services">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#portfolio">Portfolio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">À Propos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+
+    <main>
+        
+        <section id="home" class="relative overflow-hidden">
+            <div class="container mx-auto px-4 text-center z-10">
+                <p class="text-xl md:text-2xl text-primary mb-3" data-aos="fade-up" data-aos-delay="100">Bonjour, je suis Nathan,</p>
+                <h1 class="text-5xl sm:text-6xl md:text-8xl font-extrabold mb-5" data-aos="fade-up" data-aos-delay="300">
+                    <span class="text-light block">Développeur</span>
+                    <span class="animate-text-flicker block text-primary">Fullstack</span>
+                </h1>
+                <h2 class="text-xl md:text-3xl font-mono mb-8" data-aos="fade-up" data-aos-delay="500">
+                    Spécialiste <span class="text-secondary">Python</span> / <span class="text-secondary">Django</span>
+                </h2>
+                <a href="#portfolio" class="bg-primary hover:bg-secondary text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 shadow-lg shadow-primary/50" data-aos="fade-up" data-aos-delay="700">
+                    Voir mes Projets
+                </a>
+            </div>
+        </section>
+
+        <hr class="border-t border-primary/20 mx-auto w-11/12 md:w-3/4">
+
+        <section id="services" class="bg-dark text-light">
+            <div class="container mx-auto px-4">
+                <h2 class="section-title text-center mb-12 md:mb-16" data-aos="fade-up">
+                    🚀 Mes Services
+                </h2>
+                <div class="grid md:grid-cols-3 gap-8 md:gap-12">
+                    <div class="p-6 md:p-8 border-2 border-primary/30 rounded-xl shadow-xl hover:shadow-primary/50 transition duration-500 bg-dark/50" data-aos="zoom-in" data-aos-delay="100">
+                        <i data-feather="server" class="w-8 h-8 md:w-10 md:h-10 text-primary mb-4"></i>
+                        <h3 class="text-xl md:text-2xl font-bold mb-3">Développement Back-end</h3>
+                        <p class="text-gray-400 text-sm md:text-base">Construction d'APIs robustes et scalables avec **Python**, **Django** et **Django REST Framework**. Sécurité, performance et fiabilité sont mes priorités.</p>
+                        <p class="text-primary mt-3 font-mono text-xs">#Python #Django #API</p>
+                    </div>
+                    <div class="p-6 md:p-8 border-2 border-primary/30 rounded-xl shadow-xl hover:shadow-primary/50 transition duration-500 bg-dark/50" data-aos="zoom-in" data-aos-delay="300">
+                        <i data-feather="layout" class="w-8 h-8 md:w-10 md:h-10 text-secondary mb-4"></i>
+                        <h3 class="text-xl md:text-2xl font-bold mb-3">Interfaces Utilisateur (UI/UX)</h3>
+                        <p class="text-gray-400 text-sm md:text-base">Création d'expériences utilisateur modernes et réactives. Maîtrise de **JavaScript**, **React/Vue** et stylisation avancée avec **Tailwind CSS**.</p>
+                        <p class="text-secondary mt-3 font-mono text-xs">#React #Tailwind #ModernUI</p>
+                    </div>
+                    <div class="p-6 md:p-8 border-2 border-primary/30 rounded-xl shadow-xl hover:shadow-primary/50 transition duration-500 bg-dark/50" data-aos="zoom-in" data-aos-delay="500">
+                        <i data-feather="cloud" class="w-8 h-8 md:w-10 md:h-10 text-primary mb-4"></i>
+                        <h3 class="text-xl md:text-2xl font-bold mb-3">Conseil & Déploiement</h3>
+                        <p class="text-gray-400 text-sm md:text-base">Mise en place de l'infrastructure (**Docker, AWS/homeku**) et optimisation des processus de développement (CI/CD) pour un lancement rapide et fiable.</p>
+                        <p class="text-primary mt-3 font-mono text-xs">#DevOps #Docker #Cloud</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-t border-primary/20 mx-auto w-11/12 md:w-3/4">
+
+        <section id="portfolio" class="text-light">
+            <div class="container mx-auto px-4">
+                <h2 class="section-title text-center mb-12 md:mb-16" data-aos="fade-up">
+                    💻 Portfolio
+                </h2>
+                <div class="flex flex-col md:flex-row items-center border-b border-primary/20 pb-8 md:pb-10 mb-8 md:mb-10" data-aos="fade-right">
+                    <div class="md:w-1/2 mb-6 md:mb-0">
+                        <div class="bg-gray-800 h-48 md:h-64 rounded-xl flex items-center justify-center text-primary text-xl md:text-2xl font-mono p-4 border border-primary/50">
+                            [Maquette/Image : App Gestion Devis]
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 md:pl-12">
+                        <h3 class="text-2xl md:text-3xl font-bold text-primary mb-3">Gestion de Devis (Web)</h3>
+                        <p class="text-gray-400 mb-4 text-sm md:text-base">Conception et développement d'une application web complète pour la création, le suivi et la gestion des devis et factures clients, garantissant sécurité et robustesse.</p>
+                        <p class="font-mono text-xs md:text-sm mb-4"><span class="text-secondary">Stack:</span> Python, Django, SQL, HTML, CSS</p>
+                        <a href="#" class="text-secondary hover:text-primary transition duration-300 font-bold flex items-center">
+                            Détails du Projet <i data-feather="arrow-right" class="ml-2 w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col-reverse md:flex-row items-center" data-aos="fade-left">
+                    <div class="md:w-1/2 md:pr-12 mt-6 md:mt-0">
+                        <h3 class="text-2xl md:text-3xl font-bold text-primary mb-3">Location d'Automobile (Mobile & Web)</h3>
+                        <p class="text-gray-400 mb-4 text-sm md:text-base">Création d'une application multiplateforme (iOS, Android, Web) pour la gestion et la location de véhicules, offrant une expérience utilisateur fluide et moderne.</p>
+                        <p class="font-mono text-xs md:text-sm mb-4"><span class="text-secondary">Stack:</span> Flutter, Dart, API REST</p>
+                        <a href="#" class="text-secondary hover:text-primary transition duration-300 font-bold flex items-center">
+                            Voir la Démo <i data-feather="arrow-right" class="ml-2 w-5 h-5"></i>
+                        </a>
+                    </div>
+                    <div class="md:w-1/2">
+                        <div class="bg-gray-800 h-48 md:h-64 rounded-xl flex items-center justify-center text-secondary text-xl md:text-2xl font-mono p-4 border border-secondary/50">
+                            [Maquette/Image : App Mobile Flutter]
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-t border-primary/20 mx-auto w-11/12 md:w-3/4">
+
+        <section id="about" class="bg-dark text-light">
+            <div class="container mx-auto px-4">
+                <h2 class="section-title text-center mb-12 md:mb-16" data-aos="fade-up">
+                    💡 À Propos de Moi
+                </h2>
+                <div class="flex flex-col md:flex-row items-start">
+                    <div class="md:w-1/3 mb-6 md:mb-0 text-center" data-aos="fade-right">
+                        <div class="bg-primary/20 w-36 h-36 md:w-48 md:h-48 rounded-full mx-auto md:mx-0 flex items-center justify-center border-4 border-primary shadow-2xl">
+                            <span class="text-4xl md:text-5xl">👤</span>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 md:pl-12" data-aos="fade-left">
+                        <p class="text-base md:text-xl mb-6">
+                            Fort de mon expertise en **Python/Django**, je transforme les idées complexes en solutions web élégantes et performantes. Maîtrisant une large palette de langages et frameworks, je suis capable d'intervenir sur toutes les couches d'une application, du design à l'infrastructure.
+                        </p>
+                        <h3 class="text-2xl font-bold text-secondary mb-4">Compétences Clés & Outils:</h3>
+                        <div class="flex flex-wrap gap-2 md:gap-3">
+                            <span class="bg-primary/20 text-primary py-1 px-3 rounded-full font-mono text-xs md:text-sm hover:bg-primary hover:text-dark transition duration-300">Python/Django 🐍</span>
+                            <span class="bg-secondary/20 text-secondary py-1 px-3 rounded-full font-mono text-xs md:text-sm hover:bg-secondary hover:text-dark transition duration-300">JavaScript</span>
+                            <span class="bg-primary/20 text-primary py-1 px-3 rounded-full font-mono text-xs md:text-sm hover:bg-primary hover:text-dark transition duration-300">Flutter/Dart</span>
+                            <span class="bg-secondary/20 text-secondary py-1 px-3 rounded-full font-mono text-xs md:text-sm hover:bg-secondary hover:text-dark transition duration-300">PHP/Symfony/Laravel</span>
+                            <span class="bg-primary/20 text-primary py-1 px-3 rounded-full font-mono text-xs md:text-sm hover:bg-primary hover:text-dark transition duration-300">HTML/CSS</span>
+                            <span class="bg-primary/20 text-primary py-1 px-3 rounded-full font-mono text-xs md:text-sm hover:bg-primary hover:text-dark transition duration-300">Bootstrap/Tailwind</span>
+                            <span class="bg-secondary/20 text-secondary py-1 px-3 rounded-full font-mono text-xs md:text-sm hover:bg-secondary hover:text-dark transition duration-300">WordPress</span>
+                            <span class="bg-primary/20 text-primary py-1 px-3 rounded-full font-mono text-xs md:text-sm hover:bg-primary hover:text-dark transition duration-300">SQL</span>
+                            <span class="bg-secondary/20 text-secondary py-1 px-3 rounded-full font-mono text-xs md:text-sm hover:bg-secondary hover:text-dark transition duration-300">C et autres...</span>
+
+                            <span class="bg-dark border border-primary text-primary py-1 px-3 rounded-full font-mono text-xs md:text-sm hover:bg-primary hover:text-dark transition duration-300 mt-2">Outil: Figma</span>
+                            <span class="bg-dark border border-primary text-primary py-1 px-3 rounded-full font-mono text-xs md:text-sm hover:bg-primary hover:text-dark transition duration-300 mt-2">Outil: Nowa</span>
+                            <span class="bg-dark border border-primary text-primary py-1 px-3 rounded-full font-mono text-xs md:text-sm hover:bg-primary hover:text-dark transition duration-300 mt-2">Outil: FlutterFlow</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-t border-primary/20 mx-auto w-11/12 md:w-3/4">
+
+        <section id="contact" class="text-light min-h-auto">
+            <div class="container mx-auto px-4">
+                <h2 class="section-title text-center mb-12 md:mb-16" data-aos="fade-up">
+                    📞 Contactez-moi
+                </h2>
+                <div class="max-w-xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    <p class="text-center text-base md:text-xl mb-8 text-gray-300">
+                        Intéressé par un projet ? Discutons de la manière dont je peux vous aider à construire votre application web de nouvelle génération.
+                    </p>
+                    <form class="space-y-4 md:space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-400">Nom</label>
+                            <input type="text" id="name" name="name" class="mt-1 block w-full bg-dark border border-primary/50 rounded-md shadow-sm p-3 text-light focus:ring-primary focus:border-primary text-sm">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-400">Email</label>
+                            <input type="email" id="email" name="email" class="mt-1 block w-full bg-dark border border-primary/50 rounded-md shadow-sm p-3 text-light focus:ring-primary focus:border-primary text-sm">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-400">Message</label>
+                            <textarea id="message" name="message" rows="4" class="mt-1 block w-full bg-dark border border-primary/50 rounded-md shadow-sm p-3 text-light focus:ring-primary focus:border-primary text-sm"></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="w-full bg-primary hover:bg-secondary text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 shadow-lg shadow-primary/50">
+                                Envoyer le Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark border-t border-primary/20 py-6 md:py-8 text-center">
+        <p class="text-gray-500 text-xs md:text-sm">© {% now "Y" %} NathanDev. Construit avec 💜 et Django.</p>
+        <div class="mt-4 flex justify-center space-x-4">
+            <a href="#" class="text-gray-400 hover:text-primary transition duration-300"><i data-feather="github" class="w-5 h-5 md:w-6 md:h-6"></i></a>
+            <a href="#" class="text-gray-400 hover:text-primary transition duration-300"><i data-feather="linkedin" class="w-5 h-5 md:w-6 md:h-6"></i></a>
+            <a href="#" class="text-gray-400 hover:text-primary transition duration-300"><i data-feather="mail" class="w-5 h-5 md:w-6 md:h-6"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Initialize Vanta.js NET background (Effet réseau moderne et tech)
+        VANTA.NET({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            color: 0x8b5cf6, // Couleur des lignes (primary violet)
+            backgroundColor: 0x1e1e2d, // Fond sombre (dark)
+            points: 12, // Nombre de points pour le réseau
+            maxDistance: 25, // Distance maximale des connexions
+            spacing: 18, // Espacement entre les points
+            showDots: true, // Afficher les points
+            speed: 1.20 // Vitesse de l'animation
+        });
+
+        // 2. Initialize AOS animations
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 50
+        });
+
+        // 3. Replace Feather icons
+        feather.replace();
+        
+        // 4. Gérer la Navbar au scroll
+        const navbar = document.getElementById('main-navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+    </script>
+    <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
