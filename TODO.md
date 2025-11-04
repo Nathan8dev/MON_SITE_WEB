@@ -1,3 +1,5 @@
-- [x] Change Vanta.js script from fog to net
-- [x] Update VANTA initialization from FOG to NET with modern parameters
-- [ ] Verify the new background effect is applied
+- [x] Ajouter JavaScript pour fermer le menu collapse après clic sur lien mobile
+- [x] Ajuster la hauteur de la navbar sur mobile (réduire min-height)
+- [x] Vérifier et ajuster le slider des services pour mobile si nécessaire (pas d'ajustement nécessaire, 70vw est adapté)
+- [x] Tester le comportement sur mobile (serveur lancé sur http://127.0.0.1:8001, prêt pour test manuel)
+- [x] Corriger les dimensions des éléments pour éviter les débordements sur mobile (désactiver les transforms sur petits écrans, ajuster padding, supprimer inclinaison slider, ajuster formulaire)

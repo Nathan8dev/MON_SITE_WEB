@@ -21,4 +21,5 @@ from Site import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.Accueil, name='Accueil'),
+    path('details/', views.Details, name='Details'),
 ]
