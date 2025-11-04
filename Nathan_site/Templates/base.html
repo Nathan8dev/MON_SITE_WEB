@@ -119,13 +119,23 @@
                 top: 60px; /* Déplacer sous l'en-tête (si l'en-tête fait 60px) */
                 left: 0;
                 width: 100%;
-                z-index: 1000; /* Assure que le menu est au-dessus du contenu */
+                z-index: 1000;
                 background-color: #333;
+                border-radius: 0.5rem;
+                padding: 1rem 0;
+                transition: opacity 0.3s ease;
+                opacity: 0;
                 display: none;
+            }
+            #navbarNav.menu-show {
+                display: block;
+                opacity: 1;
             }
             #navbarNav .nav-link {
                 padding: 0.5rem 1.5rem;
                 color: #8B5CF6 !important;
+                border-bottom: 1px solid white;
+                border-radius: 0.5rem;
             }
             
         }
@@ -150,11 +160,11 @@
         }
         .perspective-lines::before {
             top: 20%;
-            transform: rotate(2deg) scaleX(1.1);
+            transform: rotate(2deg);
         }
         .perspective-lines::after {
             bottom: 20%;
-            transform: rotate(-2deg) scaleX(1.1);
+            transform: rotate(-2deg);
         }
 
 
@@ -190,6 +200,7 @@
         @media (max-width: 767.98px) {
             section {
                 padding: 40px 0; /* Réduire le padding sur mobile */
+                overflow-x: hidden; /* Empêcher le débordement horizontal */
             }
             #home {
                 padding-top: 80px; /* Ajuster le padding-top pour la navbar */
@@ -201,6 +212,10 @@
             /* Désactiver les transforms sur les sections pour éviter les débordements */
             #services, #about {
                 transform: none !important;
+            }
+            /* Désactiver les perspective-lines sur mobile */
+            .perspective-lines {
+                display: none;
             }
         }
 
@@ -261,7 +276,7 @@
         }
         @media (max-width: 768px) {
             .services-card {
-                width: 70vw;
+                width: calc(70vw - 20px); /* Ajuster la largeur pour éviter le débordement */
                 margin-right: 20px;
                 /* Désactiver l'inclinaison sur mobile pour éviter les débordements */
                 transform: skewX(0deg);
@@ -276,6 +291,8 @@
                 animation-duration: 30s;
             }
         }
+
+
     {% endblock css %}
     </style>
     
@@ -295,7 +312,7 @@
                     <span class="text-primary" data-feather="menu"></span>
                 </button>
                 
-                <div class="contenu justify-content-end" id="navbarNav">
+                <div class="navbar-collapse justify-content-end" id="navbarNav">
                     <ul class="navbar-nav">
                         <li class="nav-item">
                             <a class="nav-link" href="#services">Services</a>
@@ -336,7 +353,7 @@
 
         <hr class="border-t border-primary/20 mx-auto w-11/12 md:w-3/4">
 
-        <section id="services" class="bg-white text-dark pt-20 pb-20" style="transform: perspective(1200px) rotateX(2deg); transform-origin: center top;">
+        <section id="services" class="bg-white text-dark pt-20 pb-20">
             <div class="container mx-auto px-4">
                 <h2 class="section-title text-center mb-12 md:mb-16" data-aos="fade-up">
                     🚀 Mes Services
@@ -471,7 +488,7 @@
 
         <hr class="border-t border-primary/20 mx-auto w-11/12 md:w-3/4">
 
-        <section id="about" class="bg-white text-light" style="transform: perspective(1200px) rotateX(-2deg); transform-origin: center top;">
+        <section id="about" class="bg-white text-light">
             <div class="container mx-auto px-4">
                 <h2 class="section-title text-center mb-12 md:mb-16" data-aos="fade-up">
                     💡 À Propos de Moi
@@ -586,7 +603,7 @@
         });
 
         // 5. Fermer le menu collapse après clic sur un lien de navigation (améliore UX mobile)
-        const boutton = document.getElementById('boutton_toggle');
+        {% comment %} const boutton = document.getElementById('boutton_toggle');
         const navbarCollapse = document.getElementById('navbarNav');
         const navLinks = navbarCollapse.querySelectorAll('.nav-link');
         navLinks.forEach(link => {
@@ -601,6 +618,34 @@
         });
         boutton.document.addEventListener('click', function(){
             navbarCollapse.classList.toggle('contenu');
+        }); {% endcomment %}
+
+        // --- LOGIQUE DE BASCULEMENT DU MENU SUR MOBILE ---
+        const bouttonToggle = document.getElementById('boutton_toggle');
+        const navbarCollapse = document.getElementById('navbarNav');
+        const navLinks = navbarCollapse.querySelectorAll('.nav-link');
+
+        // 1. Ouvrir/Fermer le menu
+        bouttonToggle.addEventListener('click', function() {
+            // Basculer la classe CSS qui contrôle l'affichage
+            navbarCollapse.classList.toggle('menu-show'); 
+            
+            // (Optionnel) Basculer l'état ARIA pour l'accessibilité
+            const isExpanded = bouttonToggle.getAttribute('aria-expanded') === 'true' || false;
+            bouttonToggle.setAttribute('aria-expanded', !isExpanded);
+        });
+
+        // 2. Fermer le menu après un clic sur un lien (pour les ancres)
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                // Vérifier si le menu est ouvert avant de le fermer
+                if (navbarCollapse.classList.contains('menu-show')) {
+                    navbarCollapse.classList.remove('menu-show');
+                    
+                    // Mettre à jour l'état ARIA
+                    bouttonToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
         });
     </script>
     <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
