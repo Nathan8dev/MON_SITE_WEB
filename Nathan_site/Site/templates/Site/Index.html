@@ -1,2 +1,95 @@
 {% extends "base.html" %}
-{% load static %}
+
+{% block projets %}
+<div class="container mx-auto px-4">
+    <h2 class="section-title text-center mb-12 md:mb-16" data-aos="fade-up">
+        💻 Projets
+    </h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8" data-aos="fade-up">
+        {% for projet in projets|slice:":6" %}
+        <div class="flex flex-col items-center border-b border-primary/20 pb-8 md:pb-10 mb-8 md:mb-10" data-aos="fade-right">
+
+            {% if projet.image %}
+                <div class="w-11/12 mx-auto mb-6">
+                    <div class="bg-gray-800 h-56 md:h-72 rounded-xl overflow-hidden border border-primary/50 relative group">
+                        <img src="{{ projet.image.url }}" alt="Image du projet {{ projet.titre }}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110">
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="w-full text-center md:text-left">
+                <h3 class="text-2xl md:text-3xl font-bold text-primary mb-3">{{ projet.titre }}</h3>
+                <p class="text-gray-400 mb-4 text-sm md:text-base">{{ projet.description|truncatechars:150 }}</p>
+                <p class="font-mono text-xs md:text-sm mb-4">
+                    <span class="text-secondary">Stack: </span>{{ projet.technologies }}
+                </p>
+
+                {% if projet.lien_github %}
+                    <a href="{{ projet.lien_github }}" target="_blank">Code Source (GitHub)</a>
+                {% endif %}
+                {% if projet.lien_demo %}
+                    <a class="text-secondary hover:text-primary transition duration-300 font-bold flex items-center" href="{{ projet.lien_demo }}" target="_blank">Details du
+                        <i data-feather="arrow-right" class="ml-2 w-5 h-5"></i>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        {%empty%}
+        <p>Aucun Pojet Enregistré Pour l;'Instant</p>
+        {% endfor %}
+    </div>
+
+    {% if projets|length > 6 %}
+    <div id="more-projects" style="display: none;" class="grid grid-cols-1 md:grid-cols-2 gap-8" data-aos="fade-up">
+        {% for projet in projets|slice:"6:" %}
+        <div class="flex flex-col items-center border-b border-primary/20 pb-8 md:pb-10 mb-8 md:mb-10" data-aos="fade-right">
+
+            {% if projet.image %}
+                <div class="w-11/12 mx-auto mb-6">
+                    <div class="bg-gray-800 h-56 md:h-72 rounded-xl overflow-hidden border border-primary/50 relative group">
+                        <img src="{{ projet.image.url }}" alt="Image du projet {{ projet.titre }}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110">
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="w-full text-center md:text-left">
+                <h3 class="text-2xl md:text-3xl font-bold text-primary mb-3">{{ projet.titre }}</h3>
+                <p class="text-gray-400 mb-4 text-sm md:text-base">{{ projet.description|truncatechars:150 }}</p>
+                <p class="font-mono text-xs md:text-sm mb-4">
+                    <span class="text-secondary">Stack: </span>{{ projet.technologies }}
+                </p>
+
+                {% if projet.lien_github %}
+                    <a href="{{ projet.lien_github }}" target="_blank">Code Source (GitHub)</a>
+                {% endif %}
+                {% if projet.lien_demo %}
+                    <a class="text-secondary hover:text-primary transition duration-300 font-bold flex items-center" href="{{ projet.lien_demo }}" target="_blank">Details du
+                        <i data-feather="arrow-right" class="ml-2 w-5 h-5"></i>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        {% endfor %}
+    </div>
+
+    <div class="text-center mt-8">
+        <button id="show-more-btn" class="bg-primary text-white px-6 py-3 rounded-lg font-bold hover:bg-primary/80 transition duration-300">Voir plus</button>
+    </div>
+
+    <script>
+        document.getElementById('show-more-btn').addEventListener('click', function() {
+            var more = document.getElementById('more-projects');
+            if (more.style.display === 'none') {
+                more.style.display = 'block';
+                this.textContent = 'Voir moins';
+            } else {
+                more.style.display = 'none';
+                this.textContent = 'Voir plus';
+            }
+        });
+    </script>
+    {% endif %}
+</div>
+{% endblock projets %}
